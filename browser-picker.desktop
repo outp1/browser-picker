@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Browser Picker
+Exec=/home/danya/.local/bin/browser-picker %u
+StartupNotify=false
+Terminal=false
+MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;

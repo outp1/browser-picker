@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# Get the URL to open
+url="$1"
+
+# Define your browser choices
+# Format: "Display Name|command to execute"
+browsers=(
+    "Firefox (Default Profile)|firefox"
+    "Firefox (New Window)|firefox --new-window"
+    "Firefox (Private Window)|firefox --private-window"
+    "Chromium|chromium"
+)
+
+# Optional: Auto-detect Firefox profiles
+# Uncomment this section if you want to dynamically list Firefox profiles
+# if [ -d "$HOME/.mozilla/firefox" ]; then
+#     while IFS= read -r profile; do
+#         profile_name=$(echo "$profile" | sed 's/.*Path=//' | sed 's/\.default.*//')
+#         browsers+=("Firefox Profile: $profile_name|firefox -P \"$profile_name\"")
+#     done < <(grep "Path=" "$HOME/.mozilla/firefox/profiles.ini")
+# fi
+
+# Use rofi to select (change to dmenu if preferred)
+# For dmenu, use: choice=$(printf '%s\n' "${browsers[@]}" | sed 's/|.*//' | dmenu -p "Browser:")
+choice=$(printf '%s\n' "${browsers[@]}" | sed 's/|.*//' | rofi -dmenu -p "Open with:" -i)
+
+# Exit if no choice made
+[ -z "$choice" ] && exit 0
+
+# Find and execute the corresponding command
+for browser in "${browsers[@]}"; do
+    display_name="${browser%%|*}"
+    command="${browser##*|}"
+    if [ "$display_name" = "$choice" ]; then
+        $command "$url" &
+        exit 0
+    fi
+done
